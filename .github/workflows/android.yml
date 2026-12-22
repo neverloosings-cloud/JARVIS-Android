@@ -1,3 +1,4 @@
+
 name: Build JARVIS APK
 
 on:
@@ -17,13 +18,11 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android SDK packages
         run: |
           SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -1)
-          yes | "$SDKMANAGER" --licenses
+          echo "Using $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses || true
           "$SDKMANAGER" "platforms;android-35" "build-tools;34.0.0"
 
       - name: Extract project ZIP
